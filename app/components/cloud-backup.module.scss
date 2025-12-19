@@ -1,0 +1,296 @@
+/* src/cloud-backup.module.scss */
+
+@import "../styles/animation.scss";
+
+.backup-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.backup-header {
+  padding: 8px 12px;
+  background-color: var(--white);
+  border-bottom: var(--border-in-light);
+  flex-shrink: 0;
+  max-height: 50vh; /* 限制最大高度为视口的50% */
+  overflow-y: auto; /* 当内容过多时允许滚动 */
+  position: relative;
+
+  .title {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: var(--text-lg);
+    color: var(--black);
+  }
+  .window-action-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+  }
+  .inputGroup {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: var(--text-sm);
+    color: var(--text-color-secondary);
+  }
+
+  .input {
+    flex: 1;
+    width: 100%;
+    min-width: 400px;
+    padding: 6px 10px;
+    border: var(--border-in-light);
+    border-radius: 5px;
+    font-size: var(--text-sm);
+    margin-right: 0.2rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    display: block;
+    background-color: var(--white);
+    color: var(--black);
+
+    &:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    &:disabled {
+      background-color: var(--button-disabled-bg);
+    }
+  }
+
+  .buttonGroup {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3rem;
+  }
+
+  .button {
+    flex: 1;
+    padding: 10px 20px;
+    margin-bottom: 5px;
+    font-size: var(--text-sm);
+    color: var(--white);
+    background-color: var(--primary);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover:not(:disabled) {
+      opacity: 0.8;
+    }
+
+    &:disabled {
+      background-color: var(--button-disabled-bg);
+      cursor: not-allowed;
+    }
+  }
+
+  .message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: var(--text-base);
+    color: var(--text-color);
+  }
+}
+
+/* 文件列表样式 */
+.file-list-container {
+  flex: 1;
+  padding: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+  background-color: var(--background-color-secondary);
+
+  // 滚动条样式
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--primary) var(--second); /* Firefox */
+
+  .fileListContainer::-webkit-scrollbar {
+    width: 20px;
+  }
+
+  .fileListContainer::-webkit-scrollbar-track {
+    background: var(--second);
+    border-radius: 8px;
+  }
+
+  .fileListContainer::-webkit-scrollbar-thumb {
+    background:  var(--primary);
+    border-radius: 8px;
+  }
+
+  .fileListContainer::-webkit-scrollbar-thumb:hover {
+    background: var(--hover-color);
+  }
+
+  .subtitle {
+    font-size: var(--text-lg);
+    color: var(--black);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  /* 添加搜索框样式 */
+  .searchContainer {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+  }
+  .searchInput {
+    width: 90%;
+    padding: 8px 12px;
+    border: var(--border-in-light);
+    border-radius: 5px;
+    font-size: var(--text-sm);
+    background-color: var(--white);
+    color: var(--black);
+    transition: border-color 0.3s ease;
+    &:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+  }
+  
+  /* 无搜索结果提示样式 */
+  .noResults {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-color-secondary);
+    font-style: italic;
+  }
+
+  .list {
+    list-style: none;
+    padding-bottom: 20px;
+    margin: 0;
+  }
+
+  .listItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border: var(--border-in-light);
+    border-radius: 5px;
+    margin-bottom: 8px;
+    background-color: var(--white);
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: var(--hover-color);
+    }
+
+    .fileInfo {
+      flex: 2;
+      font-size: var(--text-sm);
+      color: var(--text-color-secondary);
+      word-break: break-all;
+    }
+
+    .renameInput {
+      width: 100%;
+      padding: 6px 10px;
+      border: var(--border-in-light);
+      border-radius: 4px;
+      font-size: var(--text-sm);
+      box-sizing: border-box;
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .fileActions {
+      flex: 3;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .actionButton {
+      padding: 6px 10px;
+      font-size: var(--text-sm);
+      color: var(--white);
+      background-color: var(--primary);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &:hover:not(:disabled) {
+        opacity: 0.8;
+      }
+
+      &:disabled {
+        background-color: var(--button-disabled-bg);
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+  .backup-header {
+    padding: 15px;
+
+    .title {
+      font-size: var(--text-xl);
+      margin-bottom: 15px;
+    }
+
+    .inputGroup {
+      flex-direction: column;
+      align-items: stretch;
+      margin-bottom: 15px;
+    }
+
+    .input {
+      width: 100%;
+      margin-bottom: 5px;
+    }
+
+    .buttonGroup {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .button {
+      width: 100%;
+    }
+  }
+
+  .file-list-container {
+    padding: 10px;
+    max-height: 60vh; /* 限制列表区域高度，确保文件可以滚动到底部 */
+
+    .searchContainer {
+      margin-bottom: 10px;
+    }
+    .searchInput {
+      width: 100%;
+    }
+    
+    .listItem {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .fileActions {
+        justify-content: flex-start;
+        gap: 4px;
+        margin-top: 8px;
+      }
+    }
+  }
+}

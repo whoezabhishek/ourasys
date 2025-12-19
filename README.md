@@ -1,281 +1,263 @@
-<!-- # ChatGPT Next Web 二创 -->
-<h1 align="center">NextraChat</h1>
+Sure! Here's the translated version of the provided content, with the name changed to **Ourasys**:
+
+---
+
+<!-- # Ourasys - Enhanced Version -->
+
+<h1 align="center">Ourasys</h1>
 <div align="center">
-  <p><em>基于原项目 <a href="https://github.com/ChatGPTNextWeb/ChatGPT-Next-Web">ChatGPTNextWeb</a> 的增强版本</em></p>
-  <p><strong>分歧节点：2.12.3，侧重维护 OpenAI 类型渠道</strong></p>
-  
+  <p><em>Based on the original project <a href="https://github.com/ChatGPTNextWeb/ChatGPT-Next-Web">ChatGPTNextWeb</a>, an enhanced version</em></p>
+  <p><strong>Branch Node: 2.12.3, focused on maintaining OpenAI type channels</strong></p>
+
   <p>
-    <a href="#二开新增特性">特性</a> •
-    <a href="#环境变量">配置</a> •
-    <a href="#平台搭建">部署</a> •
-    <a href="#roadmap">路线图</a>
+    <a href="#new-features">Features</a> •
+    <a href="#environment-variables">Configuration</a> •
+    <a href="#platform-setup">Deployment</a> •
+    <a href="#roadmap">Roadmap</a>
   </p>
 </div>
 
-## 快速开始
+## Quick Start
 
-### Docker 镜像
-- DockerHub: `justma/chatgpt-next-chat:latest`
-- GitHub: `ghcr.io/qabot-zh/chatgpt-next-chat:latest`
+### Docker Image
 
-<a href="#平台搭建">快速部署</a>
+* DockerHub: `justma/chatgpt-next-chat:latest`
+* GitHub: `ghcr.io/qabot-zh/chatgpt-next-chat:latest`
 
-## 二开新增特性
+<a href="#platform-setup">Quick Deployment</a>
 
-### 🔍 用户体验优化
-- **模型选择器优化** 
-  - 可配置的模型描述，支持模型搜索
-  - 可配置的模型标签，快速分类筛选
-  - @ 触发模型搜索和更改，沉浸式键盘输入体验
-- **快速搜索聊天记录** 
-  - 高效查找历史对话
-- **纯文本文件上传** 
-  - 遵循 [DeepSeek 官方实践模板](https://github.com/deepseek-ai/DeepSeek-R1?tab=readme-ov-file#official-prompts)
-- **自定义侧边栏** 
-  - 支持 HTML 样式定制
-- **侧边栏消息置顶** 
-  - 直观保留重要对话历史
-- **悬浮球信息栏** 
-  - 直观查看请求负载并支持快速编辑
-  - 功能入口：设置 → 个性化设置 → 启用悬浮球
-- **自定义 css** 
-  - 无限创意，[自定义主题体验](https://nextchat-theme.pages.dev) 
-  - 功能入口：设置 → 个性化设置 → 自定义 CSS
-- **参数注入**
-  - 支持通过前端的`参数覆盖`项来设置/覆盖请求参数，灵活适配 api 的个性化功能（对当前设备的整个对话生效）
-  - 支持通过环境变量按`模型名称`注入请求参数，细粒度调整参数（优先级最高，全局生效）
-    - 通用格式："modelA:key1=val1;key2=val2,modelB:key3=val3"，英文逗号分隔模型，分号分隔参数
-    - 支持精确匹配与通配符匹配（如 `gpt-*`, `*-4`, `pre*suf`, `*`表示所有模型）
+## New Features
 
-<!-- <div align="center">
-  <img src="./docs/images/floating-button.png" width="50%" alt="悬浮球功能展示">
-</div> -->
+### 🔍 User Experience Optimization
+
+* **Model Selector Optimization**
+
+  * Configurable model descriptions, supporting model search
+  * Configurable model tags for quick classification and filtering
+  * `@` trigger for model search and changes, immersive keyboard input experience
+* **Quick Chat History Search**
+
+  * Efficient search for past conversations
+* **Pure Text File Upload**
+
+  * Following the [DeepSeek official practice template](https://github.com/deepseek-ai/DeepSeek-R1?tab=readme-ov-file#official-prompts)
+* **Custom Sidebar**
+
+  * Supports HTML style customization
+* **Pinned Messages in Sidebar**
+
+  * Intuitive retention of important conversation history
+* **Floating Information Bar**
+
+  * Intuitive view of request load and supports quick editing
+  * Access via: Settings → Personalization → Enable Floating Ball
+* **Custom CSS**
+
+  * Unlimited creativity, [custom theme experience](https://nextchat-theme.pages.dev)
+  * Access via: Settings → Personalization → Custom CSS
+* **Parameter Injection**
+
+  * Supports setting/overriding request parameters through the front-end `parameter override` feature, flexibly adapting to personalized API functions (affects the entire conversation on the current device)
+  * Supports injecting request parameters per `model name` through environment variables, fine-tuned adjustment of parameters (highest priority, global effect)
+
+    * Common format: `"modelA:key1=val1;key2=val2,modelB:key3=val3"`, models separated by commas, parameters separated by semicolons
+    * Supports exact and wildcard matching (e.g., `gpt-*`, `*-4`, `pre*suf`, `*` represents all models)
 
 <div align="center">
-  <img src="./docs/images/theme-demo.png" width="100%" alt="颜色主题功能展示">
+  <img src="./docs/images/theme-demo.png" width="100%" alt="Color theme demo">
 </div>
 
-### 🔄 便捷同步与备份
-- **云备份功能** - 免导入导出的数据同步（需配合[文件服务器项目](https://github.com/QAbot-zh/go-file-server)使用）
+### 🔄 Convenient Synchronization and Backup
 
-### 🤖 应用功能增强(工具箱)
-- **基于 AI 模型的中英互译**
+* **Cloud Backup** - Data synchronization without importing/exporting (requires integration with [file server project](https://github.com/QAbot-zh/go-file-server))
 
-<!-- <details>
-  <summary>点击展开查看截图</summary>
+### 🤖 Application Feature Enhancements (Toolbox)
 
-  <div align="center">
-    <img src="./docs/images/translate-1.png" width="100%" alt="翻译前">
-    <p align="center">翻译前</p>
-    <img src="./docs/images/translate-2.png" width="100%" alt="翻译后">
-    <p align="center">翻译后</p>
-  </div>
-</details> -->
+* **AI Model-based Chinese-English Translation**
 
-- **基于 AI 模型的 OCR 功能**
+* **AI Model-based OCR Functionality**
 
-<!-- <details>
-  <summary>点击展开查看截图</summary>
+* **AI Model-based Prompt Enhancement Feature**
 
-  <div align="center">
-    <img src="./docs/images/ocr-1.png" width="100%" alt="OCR前">
-    <p align="center">OCR 前</p>
-    <img src="./docs/images/ocr-2.png" width="100%" alt="OCR后">
-    <p align="center">OCR 后</p>
-  </div>
-</details> -->
+* **Text Area Enhancements**
 
-- **基于 AI 模型的 提示词增强功能**
+  * **Smart Prompt Optimization**
+  * **One-click Text Clearing in Input Area**
+  * **Batch Text Replacement in Input Area**
 
-<!-- <details>
-  <summary>点击展开查看截图</summary>
+### 🐍 Online Python Code Execution
 
-  <div align="center">
-    <img src="./docs/images/improve-1.png" width="100%" alt="优化前">
-    <p align="center">优化前</p>
-    <img src="./docs/images/improve-2.png" width="100%" alt="优化后">
-    <p align="center">优化后</p>
-  </div>
-</details> -->
-- **输入区文本增强功能**
-  - **提示词智能优化**
-  - **输入文本一键清空**
-  - **输入区文本批量替换**
+* **One-click Python Code Execution** - Based on [Piston](https://github.com/engineer-man/piston) public service sandbox environment
 
-### 🐍 Python 代码在线运行
-- **一键运行 Python 代码** - 基于 [Piston](https://github.com/engineer-man/piston) 公开服务沙箱环境
-  - 支持标准输入（stdin）- 自动检测 `input()` 调用并提示输入
-  - 智能代码分析 - 检测无输出语句的代码并提示
-  - 安全防护 - 自动检测并阻止危险操作（网络请求、文件操作、系统调用）
+  * Supports standard input (`stdin`) - Automatically detects `input()` calls and prompts for input
+  * Smart code analysis - Detects code with no output statements and provides prompts
+  * Security protection - Automatically detects and blocks dangerous operations (network requests, file operations, system calls)
 
-### 🔒 隐私与安全
-- **基于正则匹配的隐私打码**（注：所有基于 AI 模型的功能的信息安全请自行把握）
+### 🔒 Privacy and Security
 
-<!-- <details>
-  <summary>点击展开查看截图</summary>
+* **Regex-based Privacy Masking** (Note: Information security for AI-based features is at your own discretion)
 
-  <div align="center">
-    <img src="./docs/images/privacy-1.png" width="100%" alt="打码前">
-    <p align="center">打码前</p>
-    <img src="./docs/images/privacy-2.png" width="100%" alt="打码后">
-    <p align="center">打码后</p>
-  </div>
-</details> -->
 <img src="./docs/images/toolbox.gif"/>
 
-### 📊 交互与展示优化
-- **支持 details/summary 标签渲染** - 增强页面整洁度与交互性
+### 📊 Interaction and Display Enhancements
+
+* **Support for `details/summary` Tag Rendering** - Enhances page cleanliness and interactivity
 
 <details>
-  <summary>点击展开查看截图</summary>
+  <summary>Click to view screenshots</summary>
 
   <div align="center">
-    <img src="./docs/images/details%20标签渲染.png" width="50%" alt="details标签渲染">
+    <img src="./docs/images/details%20tag-rendering.png" width="50%" alt="details tag rendering">
   </div>
 </details>
 
-- **思考过程可视化** - 适配 `<think>` 标签和 reasoning_content 参数
+* **Visualization of Thought Process** - Supports `<think>` tag and `reasoning_content` parameter
 
 <details>
-  <summary>点击展开查看截图</summary>
+  <summary>Click to view screenshots</summary>
 
   <div align="center">
-    <img src="./docs/images/thinking.png" width="100%" alt="思考中">
-    <p align="center">思考中</p>
-    <img src="./docs/images/think.png" width="100%" alt="思考结束">
-    <p align="center">思考结束（已增加思考计时）</p>
+    <img src="./docs/images/thinking.png" width="100%" alt="Thinking process">
+    <p align="center">Thinking...</p>
+    <img src="./docs/images/think.png" width="100%" alt="Thought process completed">
+    <p align="center">Thought process completed (with added thinking timer)</p>
   </div>
 </details>
 
-- **回复 token 统计** - API 若未包含相关用量则以 gpt-3.5-turbo 为模型编码器计算
+* **Response Token Statistics** - If the API does not include relevant usage, it's calculated using the GPT-3.5-turbo model encoder
 
 <details>
-  <summary>点击展开查看截图</summary>
+  <summary>Click to view screenshots</summary>
 
   <div align="center">
-    <img src="./docs/images/completions-stat.png" width="50%" alt="Token统计">
+    <img src="./docs/images/completions-stat.png" width="50%" alt="Token statistics">
   </div>
 </details>
 
-- **快速输入规则**
+* **Quick Input Rules**
 
 <img src="./docs/images/expansion-rules.gif"/>
 
-- **支持将artifacts、聊天对话上传至 cf kv 空间生成分享页面，其中聊天对话保持交互属性，注意分享与隐私保护**
+* **Support for Uploading Artifacts and Chat Conversations to Cloudflare KV Space to Generate Shareable Pages**, where chat conversations retain their interactive properties. Please ensure privacy protection when sharing.
 
+### Model Customization Feature Enhancements
 
-### 模型自定义功能增强
-- **OpenAI 类型支持前端配置** - 一键拉取可用模型 （已停更，建议使用更加完备的【自定义 AI 提供商】功能）
+* **OpenAI Type Front-end Configuration Support** - One-click to fetch available models (no longer updated, suggest using the more complete **Custom AI Provider** feature)
 
 <details>
-  <summary>点击展开查看截图</summary>
+  <summary>Click to view screenshots</summary>
 
   <div align="center">
-    <img src="./docs/images/getModels.png" width="50%" alt="获取模型功能">
+    <img src="./docs/images/getModels.png" width="50%" alt="Get models feature">
   </div>
 </details>
 
-- **自定义 AI 提供商** - 支持 OpenAI/DeepSeek/SiliconFlow 类型
-  - 单渠道配置多密钥
-  - 密钥列表视图，密钥测试，余额查询
-  - 渠道级总余额查询
-  - 移除测试无效 key
-  - 拉取模型、模型测试
-  - 配置模型别名和视觉支持
-  - 支持配置聊天补全等路径
-  - 数据集成进 store，支持云备份
+* **Custom AI Providers** - Supports OpenAI/DeepSeek/SiliconFlow types
+
+  * Multi-key configuration for a single channel
+  * Key list view, key testing, balance checking
+  * Channel-level total balance query
+  * Remove invalid test keys
+  * Fetch models, model testing
+  * Configure model aliases and visual support
+  * Supports configuration of chat completion paths
+  * Data integration into store, supporting cloud backup
 
 <details>
-  <summary>点击展开查看截图</summary>
+  <summary>Click to view screenshots</summary>
 
   <div align="center">
-    <img src="./docs/images/customProvider_1.png" width="60%" alt="自定义提供商配置1">
+    <img src="./docs/images/customProvider_1.png" width="60%" alt="Custom provider config 1">
     <br><br>
-    <img src="./docs/images/customProvider_2.png" width="60%" alt="自定义提供商配置2">
+    <img src="./docs/images/customProvider_2.png" width="60%" alt="Custom provider config 2">
     <br><br>
-    <img src="./docs/images/customProvider_3.png" width="60%" alt="自定义提供商配置3">
+    <img src="./docs/images/customProvider_3.png" width="60%" alt="Custom provider config 3">
   </div>
 </details>
 
-### 🖼️ 图床功能（可选）
-  - **⚠️ 警告：开启后会增加响应延迟，默认不配置**
-  - 支持将 AI 响应中的 base64 图片自动上传到图床服务转成 url
-  - 基于 [cf-imgBed](https://cfbed.sanyue.de) 图床服务，需要部署相关项目
+### 🖼️ Image Hosting Feature (Optional)
 
-## 环境变量
+* **⚠️ Warning: Enabling this feature increases response latency, not configured by default**
+* Supports automatic uploading of base64 images from AI responses to image hosting services and converting to URLs
+* Based on [cf-imgBed](https://cfbed.sanyue.de) image hosting service, requires related project deployment
 
-### 核心配置变量
+## Environment Variables
 
-| 环境变量名称               | 描述                                                                              | 默认值                    |
-|----------------------------|-----------------------------------------------------------------------------------|---------------------------|
-| `CODE`                     | 授权码，支持英文逗号分隔多个 code                                                 | -                         |
-| `OPENAI_API_KEY`           | **必选**. OpenAI API 密钥，支持英文逗号分隔多个 key                              | -                         |
-| `BASE_URL`                 | 自定义 OpenAI API 请求的基础 URL                                                 | `https://api.openai.com`  |
-| `OPENAI_ORG_ID`            | 指定 OpenAI 组织 ID                                                              | -                         |
-| `HIDE_USER_API_KEY`        | 设置为 `1` 禁止用户在前端输入自己的 API 密钥                                     | -                         |
-| `DISABLE_GPT4`             | 设置为 `1` 禁止用户使用 GPT-4 及其相关高级模型                                   | -                         |
-| `ENABLE_BALANCE_QUERY`     | 设置为 `1` 允许用户查询 API 余额                                                 | -                         |
-| `DISABLE_FAST_LINK`        | 设置为 `1` 禁止通过 URL 解析参数                                                 | -                         |
+### Core Configuration Variables
 
-### 自定义显示和功能变量
+| Environment Variable Name | Description                                                              | Default Value            |
+| ------------------------- | ------------------------------------------------------------------------ | ------------------------ |
+| `CODE`                    | Authorization code, supports multiple codes separated by commas          | -                        |
+| `OPENAI_API_KEY`          | **Required**. OpenAI API key, supports multiple keys separated by commas | -                        |
+| `BASE_URL`                | Custom OpenAI API request base URL                                       | `https://api.openai.com` |
+| `OPENAI_ORG_ID`           | Specify OpenAI Organization ID                                           | -                        |
+| `HIDE_USER_API_KEY`       | Set to `1` to prevent users from entering their own API keys             | -                        |
+| `DISABLE_GPT4`            | Set to `1` to disable GPT-4 and related advanced models                  | -                        |
+| `ENABLE_BALANCE_QUERY`    | Set to `1` to allow users to query API balance                           | -                        |
+| `DISABLE_FAST_LINK`       | Set to `1` to prevent parsing parameters via URL                         | -                        |
 
-| 环境变量名称               | 描述                                                                              | 默认值                    |
-|----------------------------|-----------------------------------------------------------------------------------|---------------------------|
-| `CUSTOM_MODELS`            | 自定义模型列表                                                                    | -                         |
-| `SIDEBAR_TITLE`            | 设置侧边栏标题                                                                    | -                         |
-| `SIDEBAR_SUBTITLE`         | 设置侧边栏子标题，支持 HTML 解析                                                  | -                         |
-| `SITE_TITLE`               | 设置网站顶部标题                                                                  | -                         |
-| `COMPRESS_MODEL`           | 设置标题生成和历史压缩模型                                                        | -             |
-| `TEXT_PROCESS_MODEL`       | 设置文本任务模型                                                                      | -             |
-| `OCR_MODEL`                | 设置 OCR 模型                                                                     | -             |
-| `CUSTOM_HELLO`             | 自定义招呼语，覆盖默认的 `bot_hello`                                              | -                         |
-| `UNAUTHORIZED_INFO`        | 自定义错误提示，覆盖默认的提示词                                                  | -                         |
-| `WHITE_WEBDEV_ENDPOINTS`   | 增加允许访问的 WebDAV 服务地址                                                    | -                         |
-| `DEFAULT_INPUT_TEMPLATE`   | 自定义默认模板，用于初始化设置中的用户输入预处理配置项                            | -                         |
-| `VISION_MODELS`            | 设置具备视觉能力的模型，多个模型用英文逗号分隔                                    | -                         |
-| `ICON_POSITION`            | 设置消息功能图标的位置，候选项：UP,DOWN,BOTH                                      | `DOWN`                    |
-| `SELECT_LABELS`            | 设置模型选择的标签，多个标签用英文逗号分隔                                        | -                         |
-| `MODEL_PARAMS`             | 指定模型注入参数，英文逗号分隔模型，分号分隔参数，支持`*`模式匹配，格式："modelA:key1=val1;key2=val2,modelB:key3=val3"，如：`deepseek-reasoner:max_tokens=40000,gemini-2.5-flash:max_tokens=60000;temperature=0.3` | - |
+### Custom Display and Feature Variables
 
-### artifacts/export 上传 cloudflare kv 生成分享链接
-| 环境变量名称                | 描述                            | 默认值                    |
-|----------------------------|---------------------------------|---------------------------|
-| CLOUDFLARE_ACCOUNT_ID      | cloudflare 账户 ID              | -                        |
-| CLOUDFLARE_KV_NAMESPACE_ID | kv 空间 ID                      | -                        |
-| CLOUDFLARE_KV_API_KEY      | cloudflare 令牌（需要有kv操作权限）| -                       |
-| CLOUDFLARE_KV_TTL          | kv 数据保存时间 （单位：秒）       | -                        |
+| Environment Variable Name | Description                                                                                                                          | Default Value |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `CUSTOM_MODELS`           | List of custom models                                                                                                                | -             |
+| `SIDEBAR_TITLE`           | Set sidebar title                                                                                                                    | -             |
+| `SIDEBAR_SUBTITLE`        | Set sidebar subtitle, supports HTML parsing                                                                                          | -             |
+| `SITE_TITLE`              | Set the website top title                                                                                                            | -             |
+| `COMPRESS_MODEL`          | Set the model for title generation and history compression                                                                           | -             |
+| `TEXT_PROCESS_MODEL`      | Set model for text tasks                                                                                                             | -             |
+| `OCR_MODEL`               | Set OCR model                                                                                                                        | -             |
+| `CUSTOM_HELLO`            | Custom greeting message, overrides `bot_hello`                                                                                       | -             |
+| `UNAUTHORIZED_INFO`       | Custom error message, overrides default prompt                                                                                       | -             |
+| `WHITE_WEBDEV_ENDPOINTS`  | Add allowed WebDAV service addresses                                                                                                 | -             |
+| `DEFAULT_INPUT_TEMPLATE`  | Custom default template for user input preprocessing in settings                                                                     | -             |
+| `VISION_MODELS`           | Set models with vision capabilities, separate multiple models with commas                                                            | -             |
+| `ICON_POSITION`           | Set icon position for message functions, options: `UP`, `DOWN`, `BOTH`                                                               | `DOWN`        |
+| `SELECT_LABELS`           | Set model selection tags, separate multiple labels with commas                                                                       | -             |
+| `MODEL_PARAMS`            | Specify model injection parameters, models separated by commas, parameters separated by semicolons, supports wildcard matching (`*`) | -             |
 
-### 图床功能（可选）
-| 环境变量名称               | 描述                                                                                | 默认值 | 必需 |
-|----------------------------|-------------------------------------------------------------------------------------|--------|------|
-| IMG_UPLOAD_API_URL         | 图床服务 API 地址                                                                   | -      | 是   |
-| IMG_UPLOAD_AUTH_CODE       | 图床服务认证码                                                                      | -      | 视部署服务是否需要   |
-| IMG_UPLOAD_CHANNEL         | 上传渠道（telegram、cfr2、s3）                                                      | -      | 否   |
-| IMG_UPLOAD_FOLDER          | 上传目录分类                                                                        | -      | 否   |
-| IMG_UPLOAD_NAME_TYPE       | 文件命名方式（default、index、origin、short）                                       | -      | 否   |
-| IMG_UPLOAD_RETURN_FORMAT   | 返回格式（default、full），设为 full 时返回完整 URL                                  | -      | 否   |
+### Artifacts/Export Upload to Cloudflare KV to Generate Shareable Link
 
-### Piston 代码执行功能（可选）
-| 环境变量名称               | 描述                                                                                | 默认值                                      |
-|----------------------------|-------------------------------------------------------------------------------------|---------------------------------------------|
-| PISTON_API_URL             | Piston API 服务地址                                                                 | `https://emkc.org/api/v2/piston/execute`    |
-| PISTON_TIMEOUT             | 代码执行超时时间（单位：毫秒）                                                       | `10000`                                     |
+| Environment Variable Name    | Description                                          | Default Value |
+| ---------------------------- | ---------------------------------------------------- | ------------- |
+| `CLOUDFLARE_ACCOUNT_ID`      | Cloudflare account ID                                | -             |
+| `CLOUDFLARE_KV_NAMESPACE_ID` | KV space ID                                          | -             |
+| `CLOUDFLARE_KV_API_KEY`      | Cloudflare token (requires KV operation permissions) | -             |
+| `CLOUDFLARE_KV_TTL`          | KV data retention time (in seconds)                  | -             |
 
-### 关键配置配置示例
+### Image Hosting Feature (Optional)
 
-#### `CUSTOM_MODELS`：支持通过<>设置模型描述
+| Environment Variable Name  | Description                                                       | Default Value | Required                      |
+| -------------------------- | ----------------------------------------------------------------- | ------------- | ----------------------------- |
+| `IMG_UPLOAD_API_URL`       | Image hosting service API URL                                     | -             | Yes                           |
+| `IMG_UPLOAD_AUTH_CODE`     | Image hosting service authentication code                         | -             | Depends on deployment service |
+| `IMG_UPLOAD_CHANNEL`       | Upload channel (telegram, cfr2, s3)                               | -             | No                            |
+| `IMG_UPLOAD_FOLDER`        | Upload directory classification                                   | -             | No                            |
+| `IMG_UPLOAD_NAME_TYPE`     | File naming method (default, index, origin, short)                | -             | No                            |
+| `IMG_UPLOAD_RETURN_FORMAT` | Return format (default, full) - returns full URL when set to full | -             | No                            |
+
+### Piston Code Execution Feature (Optional)
+
+| Environment Variable Name | Description                              | Default Value                            |
+| ------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `PISTON_API_URL`          | Piston API service URL                   | `https://emkc.org/api/v2/piston/execute` |
+| `PISTON_TIMEOUT`          | Code execution timeout (in milliseconds) | `10000`                                  |
+
+### Configuration Example for Key Settings
+
+#### `CUSTOM_MODELS`: Supports model descriptions through `< >`
 
 <div align="center">
-  <img src="./docs/images/model-description.png" width="60%" alt="模型描述示例">
+  <img src="./docs/images/model-description.png" width="60%" alt="Model description example">
 </div>
 
-#### `SIDEBAR_SUBTITLE`：侧边栏子标题，支持HTML解析
+#### `SIDEBAR_SUBTITLE`: Sidebar subtitle, supports HTML parsing
 
 ```html
 <br>
 <div style="line-height: 1.8;">
-   <div>AI-Chat 演示站</div>
-   <div>测试侧边栏文字 HTML 解析</div>
+   <div>AI-Chat Demo</div>
+   <div>Test sidebar HTML parsing</div>
    <a href="https://github.com/QAbot-zh/ChatGPT-Next-Web" 
       style="color: #1890ff;
                text-decoration: none;
@@ -284,69 +266,409 @@
                padding: 2px 4px;
                border-radius: 4px;
                background-color: rgba(24,144,255,0.1);">
-      <span style="margin-bottom: 8px;">📦</span>Github项目
+      <span style="margin-bottom: 8px;">📦</span> GitHub Project
    </a>
 </div>
 ```
 
 <div align="center">
-  <img src="./docs/images/demo.png" width="50%" alt="侧边栏效果展示">
+  <img src="./docs/images/demo.png" width="50%" alt="Sidebar demo">
 </div>
 
-#### `ICON_POSITION` 位置示意图
+#### `ICON_POSITION` Position Example
 
 <div align="center">
-  <img src="./docs/images/icon_position.png" width="50%" alt="图标位置示例">
+  <img src="./docs/images/icon_position.png" width="50%" alt="Icon position demo">
 </div>
 
-#### `SELECT_LABELS`：模型筛选标签
+#### `SELECT_LABELS`: Model filtering tags
 
 <div align="center">
-  <img src="./docs/images/select_labels.png" width="50%" alt="模型筛选标签示例">
+  <img src="./docs/images/select_labels.png" width="50%" alt="Model selection tags demo">
 </div>
 
-## 平台搭建
-- Vercel 部署： [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQAbot-zh%2FChatGPT-Next-Web&env=OPENAI_API_KEY&env=CODE&project-name=chatgpt-next-web&repository-name=ChatGPT-Next-Web)
+## Platform Setup
 
-- [cf pages 部署](./docs/cloudflare-pages-cn.md)
+* Vercel Deployment: [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQAbot-zh%2FChatGPT-Next-Web&env=OPENAI_API_KEY&env=CODE&project-name=chatgpt-next-web&repository-name=ChatGPT-Next-Web)
 
-- serv00 部署
-感谢 [Reno](https://linux.do/u/Reno) 奉献的教程： 
-[零成本搭建可扩展的AI对话平台，含文件服务搭建](https://linux.do/t/topic/444807)
+* [cf pages Deployment](./docs/cloudflare-pages-cn.md)
 
-- [claw 部署](https://console.run.claw.cloud/signin?link=4TLWOT0ZFPO3)：docker 容器化部署，操作快捷
+* serv00 Deployment
+  Thanks to [Reno](https://linux.do/u/Reno) for the tutorial:
+  [Zero-cost scalable AI chat platform setup, including file server](https://linux.do/t/topic/444807)
 
+* [claw Deployment](https://console.run.claw.cloud/signin?link=4TLWOT0ZFPO3): Docker containerized deployment, quick operation
 
-## 计划功能
+## Planned Features
 
-- [x] 定制快捷输入规则
-- [ ] 图片、视频生成等模态支持
-- [ ] 支持更多模型提供商
-- [ ] 混合渠道的模型负载均衡
-- [ ] 插件支持
-- [ ] MCP支持
-- [ ] 模型竞技与模型组合
+* [x] Custom quick input rules
+* [ ] Support for image, video generation, and other modalities
+* [ ] Support for more model providers
+* [ ] Load balancing for mixed model channels
+* [ ] Plugin support
+* [ ] MCP support
+* [ ] Model competition and model combinations
 
-## 致谢
-> 参考过创意或实现的其他项目（排名不分先后）：
-> - [ChatGPTNextWeb-Langchain](https://github.com/Hk-Gosuto/ChatGPT-Next-Web-LangChain)
-> - [ChatgptNextWeb-kiritoko](https://github.com/kiritoko1029/ChatGPT-Next-Web)
-> - [ChatgptNextWeb-earlybird](https://github.com/Dogtiti/ChatGPT-Next-Web-EarlyBird)
-> - [ChatgptNextWeb-X](https://github.com/Dakai/ChatGPT-Next-Web-X/tree/upload_doc)
-> - [NeatChat](https://github.com/tianzhentech/NeatChat)
+## Acknowledgments
 
--------
+> Projects referenced for ideas or implementations (in no particular order):
+>
+> * [ChatGPTNextWeb-Langchain](https://github.com/Hk-Gosuto/ChatGPT-Next-Web-LangChain)
+> * [ChatgptNextWeb-kiritoko](https://github.com/kiritoko1029/ChatGPT-Next-Web)
+> * [ChatgptNextWeb-earlybird](https://github.com/Dogtiti/ChatGPT-Next-Web-EarlyBird)
+> * [ChatgptNextWeb-X](https://github.com/Dakai/ChatGPT-Next-Web-X/tree/upload_doc)
+> * [NeatChat](https://github.com/tianzhentech/NeatChat)
+
+---
+
 ## LICENSE
 
 [MIT](https://opensource.org/license/mit/)
 
+## Star History
 
+[![Star History Chart](https://api.star-history.com/svg?repos=QAbot-zh/ChatGPT-Next-Web\&type=Date)](https://www.star-history.com/#QAbot-zh/ChatGPT-Next-Web&Date)
+
+## Sponsorship
+
+* User
+
+  * [@XK3023](https://github.com/CXK3023)
+
+
+Here's the rewritten version of the document, now using **Ourasys** instead of **NextChat**:
+
+---
+
+<!-- # Ourasys - Enhanced Version -->
+
+<h1 align="center">Ourasys</h1>
+<div align="center">
+  <p><em>Based on the original project <a href="https://github.com/ChatGPTNextWeb/ChatGPT-Next-Web">ChatGPTNextWeb</a>, an enhanced version</em></p>
+  <p><strong>Branch Node: 2.12.3, focused on maintaining OpenAI type channels</strong></p>
+
+  <p>
+    <a href="#new-features">Features</a> •
+    <a href="#environment-variables">Configuration</a> •
+    <a href="#platform-setup">Deployment</a> •
+    <a href="#roadmap">Roadmap</a>
+  </p>
+</div>
+
+## Quick Start
+
+### Docker Image
+
+* DockerHub: `justma/chatgpt-next-chat:latest`
+* GitHub: `ghcr.io/qabot-zh/chatgpt-next-chat:latest`
+
+<a href="#platform-setup">Quick Deployment</a>
+
+## New Features
+
+### 🔍 User Experience Optimization
+
+* **Model Selector Optimization**
+
+  * Configurable model descriptions, supporting model search
+  * Configurable model tags for quick classification and filtering
+  * `@` trigger for model search and changes, immersive keyboard input experience
+* **Quick Chat History Search**
+
+  * Efficient search for past conversations
+* **Pure Text File Upload**
+
+  * Following the [DeepSeek official practice template](https://github.com/deepseek-ai/DeepSeek-R1?tab=readme-ov-file#official-prompts)
+* **Custom Sidebar**
+
+  * Supports HTML style customization
+* **Pinned Messages in Sidebar**
+
+  * Intuitive retention of important conversation history
+* **Floating Information Bar**
+
+  * Intuitive view of request load and supports quick editing
+  * Access via: Settings → Personalization → Enable Floating Ball
+* **Custom CSS**
+
+  * Unlimited creativity, [custom theme experience](https://nextchat-theme.pages.dev)
+  * Access via: Settings → Personalization → Custom CSS
+* **Parameter Injection**
+
+  * Supports setting/overriding request parameters through the front-end `parameter override` feature, flexibly adapting to personalized API functions (affects the entire conversation on the current device)
+  * Supports injecting request parameters per `model name` through environment variables, fine-tuned adjustment of parameters (highest priority, global effect)
+
+    * Common format: `"modelA:key1=val1;key2=val2,modelB:key3=val3"`, models separated by commas, parameters separated by semicolons
+    * Supports exact and wildcard matching (e.g., `gpt-*`, `*-4`, `pre*suf`, `*` represents all models)
+
+<div align="center">
+  <img src="./docs/images/theme-demo.png" width="100%" alt="Color theme demo">
+</div>
+
+### 🔄 Convenient Synchronization and Backup
+
+* **Cloud Backup** - Data synchronization without importing/exporting (requires integration with [file server project](https://github.com/QAbot-zh/go-file-server))
+
+### 🤖 Application Feature Enhancements (Toolbox)
+
+* **AI Model-based Chinese-English Translation**
+
+* **AI Model-based OCR Functionality**
+
+* **AI Model-based Prompt Enhancement Feature**
+
+* **Text Area Enhancements**
+
+  * **Smart Prompt Optimization**
+  * **One-click Text Clearing in Input Area**
+  * **Batch Text Replacement in Input Area**
+
+### 🐍 Online Python Code Execution
+
+* **One-click Python Code Execution** - Based on [Piston](https://github.com/engineer-man/piston) public service sandbox environment
+
+  * Supports standard input (`stdin`) - Automatically detects `input()` calls and prompts for input
+  * Smart code analysis - Detects code with no output statements and provides prompts
+  * Security protection - Automatically detects and blocks dangerous operations (network requests, file operations, system calls)
+
+### 🔒 Privacy and Security
+
+* **Regex-based Privacy Masking** (Note: Information security for AI-based features is at your own discretion)
+
+<img src="./docs/images/toolbox.gif"/>
+
+### 📊 Interaction and Display Enhancements
+
+* **Support for `details/summary` Tag Rendering** - Enhances page cleanliness and interactivity
+
+<details>
+  <summary>Click to view screenshots</summary>
+
+  <div align="center">
+    <img src="./docs/images/details%20tag-rendering.png" width="50%" alt="details tag rendering">
+  </div>
+</details>
+
+* **Visualization of Thought Process** - Supports `<think>` tag and `reasoning_content` parameter
+
+<details>
+  <summary>Click to view screenshots</summary>
+
+  <div align="center">
+    <img src="./docs/images/thinking.png" width="100%" alt="Thinking process">
+    <p align="center">Thinking...</p>
+    <img src="./docs/images/think.png" width="100%" alt="Thought process completed">
+    <p align="center">Thought process completed (with added thinking timer)</p>
+  </div>
+</details>
+
+* **Response Token Statistics** - If the API does not include relevant usage, it's calculated using the GPT-3.5-turbo model encoder
+
+<details>
+  <summary>Click to view screenshots</summary>
+
+  <div align="center">
+    <img src="./docs/images/completions-stat.png" width="50%" alt="Token statistics">
+  </div>
+</details>
+
+* **Quick Input Rules**
+
+<img src="./docs/images/expansion-rules.gif"/>
+
+* **Support for Uploading Artifacts and Chat Conversations to Cloudflare KV Space to Generate Shareable Pages**, where chat conversations retain their interactive properties. Please ensure privacy protection when sharing.
+
+### Model Customization Feature Enhancements
+
+* **OpenAI Type Front-end Configuration Support** - One-click to fetch available models (no longer updated, suggest using the more complete **Custom AI Provider** feature)
+
+<details>
+  <summary>Click to view screenshots</summary>
+
+  <div align="center">
+    <img src="./docs/images/getModels.png" width="50%" alt="Get models feature">
+  </div>
+</details>
+
+* **Custom AI Providers** - Supports OpenAI/DeepSeek/SiliconFlow types
+
+  * Multi-key configuration for a single channel
+  * Key list view, key testing, balance checking
+  * Channel-level total balance query
+  * Remove invalid test keys
+  * Fetch models, model testing
+  * Configure model aliases and visual support
+  * Supports configuration of chat completion paths
+  * Data integration into store, supporting cloud backup
+
+<details>
+  <summary>Click to view screenshots</summary>
+
+  <div align="center">
+    <img src="./docs/images/customProvider_1.png" width="60%" alt="Custom provider config 1">
+    <br><br>
+    <img src="./docs/images/customProvider_2.png" width="60%" alt="Custom provider config 2">
+    <br><br>
+    <img src="./docs/images/customProvider_3.png" width="60%" alt="Custom provider config 3">
+  </div>
+</details>
+
+### 🖼️ Image Hosting Feature (Optional)
+
+* **⚠️ Warning: Enabling this feature increases response latency, not configured by default**
+* Supports automatic uploading of base64 images from AI responses to image hosting services and converting to URLs
+* Based on [cf-imgBed](https://cfbed.sanyue.de) image hosting service, requires related project deployment
+
+## Environment Variables
+
+### Core Configuration Variables
+
+| Environment Variable Name | Description                                                              | Default Value            |
+| ------------------------- | ------------------------------------------------------------------------ | ------------------------ |
+| `CODE`                    | Authorization code, supports multiple codes separated by commas          | -                        |
+| `OPENAI_API_KEY`          | **Required**. OpenAI API key, supports multiple keys separated by commas | -                        |
+| `BASE_URL`                | Custom OpenAI API request base URL                                       | `https://api.openai.com` |
+| `OPENAI_ORG_ID`           | Specify OpenAI Organization ID                                           | -                        |
+| `HIDE_USER_API_KEY`       | Set to `1` to prevent users from entering their own API keys             | -                        |
+| `DISABLE_GPT4`            | Set to `1` to disable GPT-4 and related advanced models                  | -                        |
+| `ENABLE_BALANCE_QUERY`    | Set to `1` to allow users to query API balance                           | -                        |
+| `DISABLE_FAST_LINK`       | Set to `1` to prevent parsing parameters via URL                         | -                        |
+
+### Custom Display and Feature Variables
+
+| Environment Variable Name | Description                                                                                                                          | Default Value |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `CUSTOM_MODELS`           | List of custom models                                                                                                                | -             |
+| `SIDEBAR_TITLE`           | Set sidebar title                                                                                                                    | -             |
+| `SIDEBAR_SUBTITLE`        | Set sidebar subtitle, supports HTML parsing                                                                                          | -             |
+| `SITE_TITLE`              | Set the website top title                                                                                                            | -             |
+| `COMPRESS_MODEL`          | Set the model for title generation and history compression                                                                           | -             |
+| `TEXT_PROCESS_MODEL`      | Set model for text tasks                                                                                                             | -             |
+| `OCR_MODEL`               | Set OCR model                                                                                                                        | -             |
+| `CUSTOM_HELLO`            | Custom greeting message, overrides `bot_hello`                                                                                       | -             |
+| `UNAUTHORIZED_INFO`       | Custom error message, overrides default prompt                                                                                       | -             |
+| `WHITE_WEBDEV_ENDPOINTS`  | Add allowed WebDAV service addresses                                                                                                 | -             |
+| `DEFAULT_INPUT_TEMPLATE`  | Custom default template for user input preprocessing in settings                                                                     | -             |
+| `VISION_MODELS`           | Set models with vision capabilities, separate multiple models with commas                                                            | -             |
+| `ICON_POSITION`           | Set icon position for message functions, options: `UP`, `DOWN`, `BOTH`                                                               | `DOWN`        |
+| `SELECT_LABELS`           | Set model selection tags, separate multiple labels with commas                                                                       | -             |
+| `MODEL_PARAMS`            | Specify model injection parameters, models separated by commas, parameters separated by semicolons, supports wildcard matching (`*`) | -             |
+
+### Artifacts/Export Upload to Cloudflare KV to Generate Shareable Link
+
+| Environment Variable Name    | Description                                          | Default Value |
+| ---------------------------- | ---------------------------------------------------- | ------------- |
+| `CLOUDFLARE_ACCOUNT_ID`      | Cloudflare account ID                                | -             |
+| `CLOUDFLARE_KV_NAMESPACE_ID` | KV space ID                                          | -             |
+| `CLOUDFLARE_KV_API_KEY`      | Cloudflare token (requires KV operation permissions) | -             |
+| `CLOUDFLARE_KV_TTL`          | KV data retention time (in seconds)                  | -             |
+
+### Image Hosting Feature (Optional)
+
+| Environment Variable Name  | Description                                                       | Default Value | Required                      |
+| -------------------------- | ----------------------------------------------------------------- | ------------- | ----------------------------- |
+| `IMG_UPLOAD_API_URL`       | Image hosting service API URL                                     | -             | Yes                           |
+| `IMG_UPLOAD_AUTH_CODE`     | Image hosting service authentication code                         | -             | Depends on deployment service |
+| `IMG_UPLOAD_CHANNEL`       | Upload channel (telegram, cfr2, s3)                               | -             | No                            |
+| `IMG_UPLOAD_FOLDER`        | Upload directory classification                                   | -             | No                            |
+| `IMG_UPLOAD_NAME_TYPE`     | File naming method (default, index, origin, short)                | -             | No                            |
+| `IMG_UPLOAD_RETURN_FORMAT` | Return format (default, full) - returns full URL when set to full | -             | No                            |
+
+### Piston Code Execution Feature (Optional)
+
+| Environment Variable Name | Description                              | Default Value                            |
+| ------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `PISTON_API_URL`          | Piston API service URL                   | `https://emkc.org/api/v2/piston/execute` |
+| `PISTON_TIMEOUT`          | Code execution timeout (in milliseconds) | `10000`                                  |
+
+### Configuration Example for Key Settings
+
+#### `CUSTOM_MODELS`: Supports model descriptions through `< >`
+
+<div align="center">
+  <img src="./docs/images/model-description.png" width="60%" alt="Model description example">
+</div>
+
+#### `SIDEBAR_SUBTITLE`: Sidebar subtitle, supports HTML parsing
+
+```html
+<br>
+<div style="line-height: 1.8;">
+   <div>AI-Chat Demo</div>
+   <div>Test sidebar HTML parsing</div>
+   <a href="https://github.com/QAbot-zh/ChatGPT-Next-Web" 
+      style="color: #1890ff;
+               text-decoration: none;
+               font-weight: 500;
+               transition: all 0.3s ease;
+               padding: 2px 4px;
+               border-radius: 4px;
+               background-color: rgba(24,144,255,0.1);">
+      <span style="margin-bottom: 8px;">📦</span> GitHub Project
+   </a>
+</div>
+```
+
+<div align="center">
+  <img src="./docs/images/demo.png" width="50%" alt="Sidebar demo">
+</div>
+
+#### `ICON_POSITION` Position Example
+
+<div align="center">
+  <img src="./docs/images/icon_position.png" width="50%" alt="Icon position demo">
+</div>
+
+#### `SELECT_LABELS`: Model filtering tags
+
+<div align="center">
+  <img src="./docs/images/select_labels.png" width="50%" alt="Model selection tags demo">
+</div>
+
+## Platform Setup
+
+* Vercel Deployment: [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FQAbot-zh%2FChatGPT-Next-Web&env=OPENAI_API_KEY&env=CODE&project-name=chatgpt-next-web&repository-name=ChatGPT-Next-Web)
+
+* [cf pages Deployment](./docs/cloudflare-pages-cn.md)
+
+* serv00 Deployment
+  Thanks to [Reno](https://linux.do/u/Reno) for the tutorial:
+  [Zero-cost scalable AI chat platform setup, including file server](https://linux.do/t/topic/444807)
+
+* [claw Deployment](https://console.run.claw.cloud/signin?link=4TLWOT0ZFPO3): Docker containerized deployment, quick operation
+
+## Planned Features
+
+* [x] Custom quick input rules
+* [ ] Support for image, video generation, and other modalities
+* [ ] Support for more model providers
+* [ ] Load balancing for mixed model channels
+* [ ] Plugin support
+* [ ] MCP support
+* [ ] Model competition and model combinations
+
+## Acknowledgments
+
+> Projects referenced for ideas or implementations (in no particular order):
+>
+> * [ChatGPTNextWeb-Langchain](https://github.com/Hk-Gosuto/ChatGPT-Next-Web-LangChain)
+> * [ChatgptNextWeb-kiritoko](https://github.com/kiritoko1029/ChatGPT-Next-Web)
+> * [ChatgptNextWeb-earlybird](https://github.com/Dogtiti/ChatGPT-Next-Web-EarlyBird)
+> * [ChatgptNextWeb-X](https://github.com/Dakai/ChatGPT-Next-Web-X/tree/upload_doc)
+> * [NeatChat](https://github.com/tianzhentech/NeatChat)
+
+---
+
+## LICENSE
+
+[MIT](https://opensource.org/license/mit/)
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=QAbot-zh/ChatGPT-Next-Web&type=Date)](https://www.star-history.com/#QAbot-zh/ChatGPT-Next-Web&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=QAbot-zh/ChatGPT-Next-Web\&type=Date)](https://www.star-history.com/#QAbot-zh/ChatGPT-Next-Web&Date)
 
-## Sponsorship 
+## Sponsorship
 
-- User
-  - [@XK3023](https://github.com/CXK3023)  
+* User
+
+  * [@XK3023](https://github.com/CXK3023)

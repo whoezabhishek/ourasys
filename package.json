@@ -46,7 +46,7 @@
     "next": "15.2.8",
     "node-fetch": "^3.3.1",
     "openapi-client-axios": "^7.5.5",
-    "pdfjs-dist": "^4.10.38",
+    "pdfjs-dist": "^6.2.108",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-file-icon": "^1.5.0",
